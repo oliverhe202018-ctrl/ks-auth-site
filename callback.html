@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+<meta charset="UTF-8">
+<title>快手 OAuth 回调处理中...</title>
+</head>
+<body>
+<h2>正在处理快手授权，请稍候...</h2>
+<script>
+// 获取 code 参数
+const query = new URLSearchParams(window.location.search);
+const code = query.get("code");
+
+// 如果没有 code，提示错误
+if (!code) {
+    document.body.innerHTML = "<h2>未获取到授权码，请重试。</h2>";
+} else {
+    // 将 code 发送回你的服务器，用于换 token
+    fetch("http://YOUR_SERVER_IP:8000/ks_oauth/code", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code })
+    }).then(() => {
+        document.body.innerHTML = "<h2>授权成功！你可以关闭此页面。</h2>";
+    });
+}
+</script>
+</body>
+</html>

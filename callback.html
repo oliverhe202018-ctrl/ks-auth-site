@@ -16,7 +16,7 @@ if (!code) {
     document.body.innerHTML = "<h2>未获取到授权码，请重试。</h2>";
 } else {
     // 将 code 发送回你的服务器，用于换 token
-    fetch("http://YOUR_SERVER_IP:8000/ks_oauth/code", {
+    fetch("http://125.208.17.86:8000/ks_oauth/code", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ code })
